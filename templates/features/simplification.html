@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Text Simplification - ClauseCare{% endblock %}
+
+{% block content %}
+<!-- Text Simplification Feature Page -->
+<section class="relative min-h-screen overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-slate-950">
+        <div class="floating-orb absolute top-20 right-20 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl animate-float"></div>
+        <div class="floating-orb absolute bottom-20 left-20 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        <div class="floating-orb absolute top-40 left-1/2 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 6s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 rounded-full text-yellow-400 text-sm font-medium mb-6">
+                <i class="fas fa-lightbulb"></i>
+                <span>Text Simplification</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-white">Complex Legal Text</span>
+                <span class="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent block">
+                    Made Simple
+                </span>
+            </h1>
+            
+            <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                Convert complex legal jargon into plain, understandable language for better comprehension. 
+                Make legal documents accessible to everyone, regardless of legal expertise.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('upload') }}" class="px-8 py-4 bg-gradient-to-r from-yellow-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-yellow-500/25 transition-all hover:scale-105">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Simplify Document
+                </a>
+                <a href="#demo" class="px-8 py-4 bg-slate-800/50 border border-slate-700 text-white font-semibold rounded-xl hover:bg-slate-700/50 transition-all">
+                    <i class="fas fa-eye mr-2"></i>
+                    See Examples
+                </a>
+            </div>
+        </div>
+
+        <!-- Simplification Benefits -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-yellow-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-user-friends text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Universal Understanding</h3>
+                <p class="text-slate-300">Make legal documents accessible to people without legal backgrounds, enabling informed decision-making.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-orange-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-clock text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Faster Comprehension</h3>
+                <p class="text-slate-300">Reduce reading time and improve understanding with clear, concise explanations of complex legal concepts.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-amber-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Educational Value</h3>
+                <p class="text-slate-300">Learn legal concepts while reading simplified versions, building your legal literacy over time.</p>
+            </div>
+        </div>
+
+        <!-- How Simplification Works -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">How Text Simplification Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-search text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Text Analysis</h4>
+                        <p class="text-slate-400 text-sm">AI identifies complex legal terms and jargon</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lightbulb text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Context Understanding</h4>
+                        <p class="text-slate-400 text-sm">Understands meaning and legal implications</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-edit text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Plain Language Conversion</h4>
+                        <p class="text-slate-400 text-sm">Rewrites using simple, everyday language</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">4</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Accuracy Verification</h4>
+                        <p class="text-slate-400 text-sm">Ensures meaning is preserved in simplification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Before/After Examples -->
+        <div id="demo" class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Before & After Examples</h2>
+            
+            <div class="space-y-8">
+                <!-- Example 1 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-gavel text-yellow-400 mr-3"></i>
+                        Liability Clause
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-red-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-times-circle mr-2"></i>
+                                Complex Legal Text
+                            </h4>
+                            <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    "Neither party shall be liable to the other for any indirect, incidental, 
+                                    special, consequential, or punitive damages, including but not limited to 
+                                    loss of profits, revenue, data, or use, incurred by either party, whether 
+                                    in an action in contract or tort, even if such party has been advised of 
+                                    the possibility of such damages."
+                                </p>
+                            </div>
+                            <div class="mt-2 text-xs text-slate-400">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                Readability: Graduate Level (Complex)
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-green-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Simplified Version
+                            </h4>
+                            <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    <strong>What this means:</strong> If something goes wrong, both parties can only 
+                                    claim direct damages (actual costs). Neither side can claim for lost profits, 
+                                    business opportunities, or other indirect losses, even if they warned the 
+                                    other party this could happen.
+                                </p>
+                            </div>
+                            <div class="mt-2 text-xs text-slate-400">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                Readability: 8th Grade Level (Clear)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 2 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-handshake text-orange-400 mr-3"></i>
+                        Termination Clause
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-red-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-times-circle mr-2"></i>
+                                Complex Legal Text
+                            </h4>
+                            <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    "Either party may terminate this Agreement immediately upon written notice 
+                                    to the other party in the event of a material breach of any provision of 
+                                    this Agreement by the other party, provided that such breach remains 
+                                    uncured for a period of thirty (30) days after written notice thereof."
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-green-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Simplified Version
+                            </h4>
+                            <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    <strong>How to end this agreement:</strong> If one party seriously breaks 
+                                    the rules of this contract, the other party can end the agreement immediately. 
+                                    However, they must first give written notice and wait 30 days to see if 
+                                    the problem gets fixed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-shield-alt text-blue-400 mr-3"></i>
+                        Indemnification Clause
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-red-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-times-circle mr-2"></i>
+                                Complex Legal Text
+                            </h4>
+                            <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    "Each party shall indemnify, defend, and hold harmless the other party 
+                                    and its affiliates, officers, directors, employees, and agents from and 
+                                    against any and all claims, damages, losses, costs, and expenses arising 
+                                    out of or resulting from the indemnifying party's negligent acts or omissions."
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-green-400 font-semibold mb-4 flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Simplified Version
+                            </h4>
+                            <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    <strong>Who pays if something goes wrong:</strong> If one party makes a 
+                                    mistake or acts carelessly and someone sues the other party because of it, 
+                                    the party who made the mistake must pay all the legal costs and damages. 
+                                    This protects innocent parties from paying for others' mistakes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simplification Metrics -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-chart-line text-yellow-400 mr-3"></i>
+                    Readability Improvement
+                </h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Reading Level Reduction</span>
+                            <span>College → 8th Grade</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-yellow-500 to-orange-400 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Word Complexity Reduction</span>
+                            <span>76%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-orange-500 to-red-400 h-2 rounded-full" style="width: 76%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Sentence Length Reduction</span>
+                            <span>68%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-red-500 to-pink-400 h-2 rounded-full" style="width: 68%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>User Comprehension</span>
+                            <span>94%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-500 to-green-400 h-2 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-users text-orange-400 mr-3"></i>
+                    User Benefits
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">85% Faster Reading</div>
+                            <div class="text-slate-400 text-sm">Users read simplified documents 85% faster than originals</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">94% Better Understanding</div>
+                            <div class="text-slate-400 text-sm">Comprehension tests show 94% understanding vs 62% for originals</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">78% Increased Confidence</div>
+                            <div class="text-slate-400 text-sm">Users feel more confident making decisions after simplification</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Legal Accuracy Maintained</div>
+                            <div class="text-slate-400 text-sm">99.2% accuracy in preserving legal meaning and implications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Try Simplification -->
+        <div class="glass-card rounded-2xl p-8 border border-slate-800/50 mb-16">
+            <h3 class="text-2xl font-bold text-white text-center mb-8">
+                <i class="fas fa-magic text-yellow-400 mr-3"></i>
+                Try Text Simplification
+            </h3>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-yellow-500/50 transition-all cursor-pointer" id="demo-upload">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Upload Complex Document</h4>
+                    <p class="text-slate-300 mb-2">Get instant simplification with explanations</p>
+                    <p class="text-slate-400 text-sm">PDF, DOC, DOCX • Contracts, Legal Documents, Terms of Service</p>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all">
+                        <i class="fas fa-wand-magic-sparkles mr-2"></i>
+                        Simplify Text
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Features -->
+        <div class="text-center">
+            <h3 class="text-2xl font-bold text-white mb-8">Enhance Your Understanding</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="{{ url_for('translation') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-green-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-language text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Translation</h4>
+                    <p class="text-slate-400 text-sm">Translate simplified text to your language</p>
+                </a>
+
+                <a href="{{ url_for('qa') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-blue-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-question-circle text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Q&A Assistant</h4>
+                    <p class="text-slate-400 text-sm">Ask questions about simplified content</p>
+                </a>
+
+                <a href="{{ url_for('risk_assessment') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-red-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Risk Assessment</h4>
+                    <p class="text-slate-400 text-sm">Understand risks with simple explanations</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

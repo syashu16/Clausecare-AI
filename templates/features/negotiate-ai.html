@@ -1,0 +1,535 @@
+{% extends "base.html" %}
+
+{% block title %}NegotiateAI - ClauseCare{% endblock %}
+
+{% block content %}
+<!-- NegotiateAI Feature Page -->
+<section class="relative min-h-screen overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-slate-950">
+        <div class="floating-orb absolute top-20 right-20 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-float"></div>
+        <div class="floating-orb absolute bottom-20 left-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        <div class="floating-orb absolute top-40 left-1/2 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 6s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full text-green-400 text-sm font-medium mb-6">
+                <i class="fas fa-handshake"></i>
+                <span>NegotiateAI</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-white">Smart Contract</span>
+                <span class="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent block">
+                    Negotiation Assistant
+                </span>
+            </h1>
+            
+            <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                Get AI-powered negotiation strategies and recommendations to secure better contract terms. 
+                Identify leverage points, potential concessions, and optimal negotiation tactics.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('upload') }}" class="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-green-500/25 transition-all hover:scale-105">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Start Negotiating
+                </a>
+                <a href="#strategies" class="px-8 py-4 bg-slate-800/50 border border-slate-700 text-white font-semibold rounded-xl hover:bg-slate-700/50 transition-all">
+                    <i class="fas fa-chess mr-2"></i>
+                    See Strategies
+                </a>
+            </div>
+        </div>
+
+        <!-- Negotiation Benefits -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-green-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Strategic Advantage</h3>
+                <p class="text-slate-300">Identify your negotiation strengths and weaknesses. Get data-driven insights on market standards and leverage points.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-emerald-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-shield-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Risk Mitigation</h3>
+                <p class="text-slate-300">Understand potential risks and prepare contingency strategies. Negotiate protective clauses and favorable terms.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-teal-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-lightbulb text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Win-Win Solutions</h3>
+                <p class="text-slate-300">Find mutually beneficial terms that satisfy both parties. Create value through creative deal structuring.</p>
+            </div>
+        </div>
+
+        <!-- Negotiation Process -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">How NegotiateAI Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-search text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Contract Analysis</h4>
+                        <p class="text-slate-400 text-sm">AI analyzes all terms, clauses, and obligations</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-balance-scale text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Power Assessment</h4>
+                        <p class="text-slate-400 text-sm">Evaluates negotiation leverage and market position</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chess text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Strategy Generation</h4>
+                        <p class="text-slate-400 text-sm">Creates custom negotiation tactics and approaches</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">4</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Deal Optimization</h4>
+                        <p class="text-slate-400 text-sm">Provides specific recommendations for better terms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Negotiation Strategies -->
+        <div id="strategies" class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Smart Negotiation Strategies</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Strategy Category 1 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-chess-king text-green-400 mr-3"></i>
+                        Power Moves
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                            <h4 class="text-green-400 font-semibold mb-2">Leverage Market Data</h4>
+                            <p class="text-slate-300 text-sm">Use industry benchmarks to justify better terms. "Similar contracts in this sector typically include 90-day payment terms, not 60."</p>
+                        </div>
+                        
+                        <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4">
+                            <h4 class="text-emerald-400 font-semibold mb-2">Bundle Concessions</h4>
+                            <p class="text-slate-300 text-sm">Package multiple requests together. "We can accept the liability cap if you extend the warranty period to 24 months."</p>
+                        </div>
+                        
+                        <div class="bg-teal-500/10 border border-teal-500/20 rounded-lg p-4">
+                            <h4 class="text-teal-400 font-semibold mb-2">Create Alternatives</h4>
+                            <p class="text-slate-300 text-sm">Propose multiple options. "We can either reduce the service level or adjust the pricing structure."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Category 2 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-shield-alt text-blue-400 mr-3"></i>
+                        Defensive Tactics
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                            <h4 class="text-blue-400 font-semibold mb-2">Seek Reciprocity</h4>
+                            <p class="text-slate-300 text-sm">Match their demands. "If we accept unlimited liability, you should provide the same commitment on your end."</p>
+                        </div>
+                        
+                        <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                            <h4 class="text-purple-400 font-semibold mb-2">Time-Box Discussions</h4>
+                            <p class="text-slate-300 text-sm">Set deadlines for decisions. "We need resolution on pricing by Friday to meet our board approval timeline."</p>
+                        </div>
+                        
+                        <div class="bg-pink-500/10 border border-pink-500/20 rounded-lg p-4">
+                            <h4 class="text-pink-400 font-semibold mb-2">Document Everything</h4>
+                            <p class="text-slate-300 text-sm">Keep detailed records. "Let me confirm our understanding: you're agreeing to 30-day payment terms with 2% early payment discount."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Category 3 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-lightbulb text-yellow-400 mr-3"></i>
+                        Creative Solutions
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
+                            <h4 class="text-yellow-400 font-semibold mb-2">Performance Incentives</h4>
+                            <p class="text-slate-300 text-sm">Link terms to outcomes. "Payment terms can be 45 days if delivery is on time, 30 days if early."</p>
+                        </div>
+                        
+                        <div class="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4">
+                            <h4 class="text-orange-400 font-semibold mb-2">Staged Implementation</h4>
+                            <p class="text-slate-300 text-sm">Phase in changes gradually. "Let's start with a 6-month pilot before committing to the full 3-year term."</p>
+                        </div>
+                        
+                        <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                            <h4 class="text-red-400 font-semibold mb-2">Value-Add Proposals</h4>
+                            <p class="text-slate-300 text-sm">Expand the deal scope. "We can include maintenance services at a discount if you extend the contract duration."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Category 4 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-handshake text-cyan-400 mr-3"></i>
+                        Relationship Building
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-4">
+                            <h4 class="text-cyan-400 font-semibold mb-2">Find Common Ground</h4>
+                            <p class="text-slate-300 text-sm">Identify shared interests. "We both want a successful long-term partnership. Let's structure terms that support that goal."</p>
+                        </div>
+                        
+                        <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4">
+                            <h4 class="text-indigo-400 font-semibold mb-2">Acknowledge Constraints</h4>
+                            <p class="text-slate-300 text-sm">Show understanding. "I recognize your budget limitations. Can we explore alternative pricing models?"</p>
+                        </div>
+                        
+                        <div class="bg-violet-500/10 border border-violet-500/20 rounded-lg p-4">
+                            <h4 class="text-violet-400 font-semibold mb-2">Future Partnership</h4>
+                            <p class="text-slate-300 text-sm">Consider long-term value. "This initial contract could lead to expanded opportunities if we structure it right."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Studies -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Negotiation Success Stories</h2>
+            
+            <div class="space-y-8">
+                <!-- Case Study 1 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                                <i class="fas fa-building text-green-400 mr-3"></i>
+                                Commercial Lease
+                            </h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sector:</span>
+                                    <span class="text-white">Retail Space</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Contract Value:</span>
+                                    <span class="text-white">$2.4M over 5 years</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Challenge:</span>
+                                    <span class="text-white">High base rent</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-green-400 font-semibold mb-3">NegotiateAI Strategy</h4>
+                            <ul class="text-slate-300 text-sm space-y-1">
+                                <li>• Proposed graduated rent increases</li>
+                                <li>• Negotiated 3-month rent-free period</li>
+                                <li>• Linked rent to sales performance</li>
+                                <li>• Secured early termination option</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-blue-400 font-semibold mb-3">Results Achieved</h4>
+                            <div class="space-y-2">
+                                <div class="bg-green-500/10 border border-green-500/20 rounded px-3 py-2">
+                                    <div class="text-green-400 font-medium">18% Cost Reduction</div>
+                                    <div class="text-slate-400 text-xs">Saved $432K over contract term</div>
+                                </div>
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded px-3 py-2">
+                                    <div class="text-blue-400 font-medium">Flexible Terms</div>
+                                    <div class="text-slate-400 text-xs">Performance-based adjustments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                                <i class="fas fa-laptop-code text-purple-400 mr-3"></i>
+                                Software License
+                            </h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sector:</span>
+                                    <span class="text-white">Enterprise SaaS</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Contract Value:</span>
+                                    <span class="text-white">$1.8M over 3 years</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Challenge:</span>
+                                    <span class="text-white">Restrictive usage terms</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-purple-400 font-semibold mb-3">NegotiateAI Strategy</h4>
+                            <ul class="text-slate-300 text-sm space-y-1">
+                                <li>• Negotiated unlimited user licenses</li>
+                                <li>• Secured data portability rights</li>
+                                <li>• Extended support hours coverage</li>
+                                <li>• Added performance guarantees</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-orange-400 font-semibold mb-3">Results Achieved</h4>
+                            <div class="space-y-2">
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded px-3 py-2">
+                                    <div class="text-purple-400 font-medium">Better Value</div>
+                                    <div class="text-slate-400 text-xs">Unlimited scaling capability</div>
+                                </div>
+                                <div class="bg-orange-500/10 border border-orange-500/20 rounded px-3 py-2">
+                                    <div class="text-orange-400 font-medium">Risk Protection</div>
+                                    <div class="text-slate-400 text-xs">99.9% uptime guarantee</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                                <i class="fas fa-handshake text-blue-400 mr-3"></i>
+                                Service Agreement
+                            </h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sector:</span>
+                                    <span class="text-white">Consulting Services</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Contract Value:</span>
+                                    <span class="text-white">$950K over 18 months</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Challenge:</span>
+                                    <span class="text-white">Scope creep concerns</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-blue-400 font-semibold mb-3">NegotiateAI Strategy</h4>
+                            <ul class="text-slate-300 text-sm space-y-1">
+                                <li>• Defined clear deliverable milestones</li>
+                                <li>• Structured change order process</li>
+                                <li>• Negotiated retainer payment model</li>
+                                <li>• Added intellectual property protections</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-teal-400 font-semibold mb-3">Results Achieved</h4>
+                            <div class="space-y-2">
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded px-3 py-2">
+                                    <div class="text-blue-400 font-medium">Clear Boundaries</div>
+                                    <div class="text-slate-400 text-xs">Defined scope protection</div>
+                                </div>
+                                <div class="bg-teal-500/10 border border-teal-500/20 rounded px-3 py-2">
+                                    <div class="text-teal-400 font-medium">Cash Flow</div>
+                                    <div class="text-slate-400 text-xs">Monthly retainer payments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-trophy text-green-400 mr-3"></i>
+                    Negotiation Success Rates
+                </h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Cost Reduction Achieved</span>
+                            <span>Average 23%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-400 h-2 rounded-full" style="width: 23%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Terms Improvement</span>
+                            <span>87% of cases</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Successful Deal Closure</span>
+                            <span>94%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-teal-500 to-cyan-400 h-2 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>User Confidence Increase</span>
+                            <span>91%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-400 h-2 rounded-full" style="width: 91%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-chart-pie text-emerald-400 mr-3"></i>
+                    Strategy Effectiveness
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Market Data Leverage</div>
+                            <div class="text-slate-400 text-sm">92% success rate in price negotiations using benchmarking</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Risk Mitigation Clauses</div>
+                            <div class="text-slate-400 text-sm">78% improvement in protective term inclusion</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Creative Deal Structuring</div>
+                            <div class="text-slate-400 text-sm">65% of deals include performance-based incentives</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Long-term Relationship Building</div>
+                            <div class="text-slate-400 text-sm">89% of clients report improved vendor relationships</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Negotiating -->
+        <div class="glass-card rounded-2xl p-8 border border-slate-800/50 mb-16">
+            <h3 class="text-2xl font-bold text-white text-center mb-8">
+                <i class="fas fa-rocket text-green-400 mr-3"></i>
+                Start Your Smart Negotiation
+            </h3>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-green-500/50 transition-all cursor-pointer" id="demo-upload">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Upload Contract for Analysis</h4>
+                    <p class="text-slate-300 mb-2">Get instant negotiation strategies and recommendations</p>
+                    <p class="text-slate-400 text-sm">PDF, DOC, DOCX • Contracts, Agreements, Service Deals</p>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all">
+                        <i class="fas fa-brain mr-2"></i>
+                        Generate Negotiation Strategy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Features -->
+        <div class="text-center">
+            <h3 class="text-2xl font-bold text-white mb-8">Enhance Your Negotiation</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="{{ url_for('risk_assessment') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-red-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Risk Assessment</h4>
+                    <p class="text-slate-400 text-sm">Understand risks before negotiating</p>
+                </a>
+
+                <a href="{{ url_for('qa') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-blue-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-question-circle text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Q&A Assistant</h4>
+                    <p class="text-slate-400 text-sm">Clarify terms before negotiating</p>
+                </a>
+
+                <a href="{{ url_for('simplification') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-yellow-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Text Simplification</h4>
+                    <p class="text-slate-400 text-sm">Understand complex terms first</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

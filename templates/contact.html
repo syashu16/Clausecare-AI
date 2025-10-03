@@ -1,0 +1,419 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - ClauseCare AI{% endblock %}
+
+{% block content %}
+<!-- Contact Hero -->
+<section class="hero glass-hero">
+    <div class="container">
+        <div class="hero-content" style="grid-template-columns: 1fr; text-align: center;">
+            <div class="hero-text">
+                <div class="hero-badge animate-slide-down">
+                    <span class="badge-icon">📞</span>
+                    <span>Get In Touch</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Let's Build the Future of
+                    <span class="gradient-text">Legal Tech</span> Together
+                </h1>
+                
+                <p class="hero-description">
+                    Whether you have questions, feedback, or want to collaborate, 
+                    we'd love to hear from you. Reach out to our team today.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Methods -->
+<section class="contact-methods">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-method glass-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Us</h3>
+                <p>For general inquiries and support</p>
+                <a href="mailto:hello@clausecare.ai" class="contact-link">hello@clausecare.ai</a>
+            </div>
+            
+            <div class="contact-method glass-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>Speak directly with our team</p>
+                <a href="tel:+911234567890" class="contact-link">+91 12345 67890</a>
+            </div>
+            
+            <div class="contact-method glass-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Our office in Bangalore</p>
+                <div class="contact-address">
+                    123 Tech Park, Koramangala<br>
+                    Bangalore, Karnataka 560034
+                </div>
+            </div>
+            
+            <div class="contact-method glass-card">
+                <div class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <h3>Contribute</h3>
+                <p>Join our open source community</p>
+                <a href="https://github.com/clausecare" class="contact-link" target="_blank">GitHub Repository</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form -->
+<section class="contact-form-section">
+    <div class="container">
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Send Us a Message</h2>
+                <p>Fill out the form and we'll get back to you within 24 hours.</p>
+                
+                <div class="contact-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Quick Response Time</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & Private</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Expert Support Team</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form glass-card">
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company/Organization</label>
+                        <input type="text" id="company" name="company">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="media">Media Inquiry</option>
+                            <option value="careers">Careers</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <span class="checkmark"></span>
+                            Subscribe to our newsletter for updates and legal tech insights
+                        </label>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="link">Privacy Policy</a> and <a href="#" class="link">Terms of Service</a> *
+                        </label>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large btn-full">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Sending...
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-description">
+                Quick answers to common questions about ClauseCare
+            </p>
+        </div>
+        
+        <div class="faq-list">
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>How secure is ClauseCare with my legal documents?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Security is our top priority. All documents are encrypted in transit and at rest using industry-standard AES-256 encryption. We don't store your documents permanently, and all processing happens in secure, isolated environments. We're also SOC 2 Type II certified.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>Which Indian languages are supported?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>ClauseCare supports 9+ Indian languages including Hindi, English, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, and Malayalam. We're continuously adding support for more regional languages and dialects.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>How accurate is the legal analysis?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our AI models achieve 95%+ accuracy on legal document analysis, trained on thousands of Indian legal documents and case laws. However, we always recommend consulting with a qualified lawyer for critical legal decisions.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>Is ClauseCare free to use?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a free tier with basic document analysis and translation features. Premium plans provide advanced risk assessment, detailed clause analysis, and priority support. Check our pricing page for details.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>Can I integrate ClauseCare with my existing systems?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We provide comprehensive REST APIs and SDKs for easy integration. Our enterprise plans include custom integrations, webhook support, and dedicated technical support for implementation.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item glass-card">
+                <div class="faq-question">
+                    <h3>How can I contribute to the open source project?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We welcome contributions! Visit our GitHub repository to explore the codebase, submit issues, or create pull requests. We also have a contributor guide and community Discord server for developers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Office Hours -->
+<section class="office-hours">
+    <div class="container">
+        <div class="office-hours-content glass-card">
+            <div class="office-hours-info">
+                <h2>Office Hours</h2>
+                <p>Our support team is available during these hours:</p>
+                
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <strong>Monday - Friday</strong>
+                        <span>9:00 AM - 6:00 PM IST</span>
+                    </div>
+                    <div class="hours-item">
+                        <strong>Saturday</strong>
+                        <span>10:00 AM - 4:00 PM IST</span>
+                    </div>
+                    <div class="hours-item">
+                        <strong>Sunday</strong>
+                        <span>Closed</span>
+                    </div>
+                </div>
+                
+                <p class="hours-note">
+                    <i class="fas fa-info-circle"></i>
+                    For urgent technical issues, our 24/7 monitoring system will alert our team automatically.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Contact form handling
+    const contactForm = document.getElementById('contactForm');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission (replace with actual API call)
+            setTimeout(() => {
+                // Show success message
+                window.app.showNotification('Message sent successfully! We\'ll get back to you within 24 hours.', 'success');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button state
+                btnText.style.display = 'inline-block';
+                btnLoading.style.display = 'none';
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    }
+    
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        const icon = question.querySelector('i');
+        
+        question.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            
+            // Close all other items
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('open');
+                    const otherAnswer = otherItem.querySelector('.faq-answer');
+                    const otherIcon = otherItem.querySelector('.faq-question i');
+                    otherAnswer.style.maxHeight = '0';
+                    otherIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Toggle current item
+            if (isOpen) {
+                item.classList.remove('open');
+                answer.style.maxHeight = '0';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+    
+    function validateForm() {
+        let isValid = true;
+        const formGroups = contactForm.querySelectorAll('.form-group');
+        
+        formGroups.forEach(group => {
+            const input = group.querySelector('input, select, textarea');
+            const errorMessage = group.querySelector('.error-message');
+            
+            if (input && input.hasAttribute('required')) {
+                if (!input.value.trim()) {
+                    showError(group, 'This field is required');
+                    isValid = false;
+                } else if (input.type === 'email' && !isValidEmail(input.value)) {
+                    showError(group, 'Please enter a valid email address');
+                    isValid = false;
+                } else {
+                    clearError(group);
+                }
+            } else if (input && input.type === 'email' && input.value && !isValidEmail(input.value)) {
+                showError(group, 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                clearError(group);
+            }
+        });
+        
+        return isValid;
+    }
+    
+    function showError(group, message) {
+        group.classList.add('error');
+        const errorMessage = group.querySelector('.error-message');
+        if (errorMessage) {
+            errorMessage.textContent = message;
+        }
+    }
+    
+    function clearError(group) {
+        group.classList.remove('error');
+        const errorMessage = group.querySelector('.error-message');
+        if (errorMessage) {
+            errorMessage.textContent = '';
+        }
+    }
+    
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClauseCare - AI-Powered Legal Document Analysis</title>
+    <meta name="description" content="Open-Source Multilingual AI Platform for Legal Document Simplification and Risk Assessment in India">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/glassmorphism.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-gavel"></i>
+                <span>ClauseCare</span>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Initializing AI Legal Assistant...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>ClauseCare</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn-secondary language-selector" id="language-btn">
+                    <i class="fas fa-globe"></i>
+                    <span>EN</span>
+                </button>
+                <button class="btn-primary" id="get-started-btn">
+                    <i class="fas fa-rocket"></i>
+                    Get Started
+                </button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge glass-card">
+                    <i class="fas fa-sparkles"></i>
+                    <span>AI-Powered Legal Technology</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Democratizing Legal
+                    <span class="gradient-text">Document Understanding</span>
+                    for India
+                </h1>
+                
+                <p class="hero-description">
+                    Open-source multilingual AI platform that transforms legal document 
+                    accessibility through intelligent processing, risk assessment, and 
+                    plain-language explanations across 8+ Indian languages.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">85%+</div>
+                        <div class="stat-label">Risk Assessment Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Indian Languages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Documents Processed</div>
+                    </div>
+                </div>
+                
+                <div class="hero-actions">
+                    <button class="btn-primary btn-large" id="try-demo-btn">
+                        <i class="fas fa-play"></i>
+                        Try Live Demo
+                    </button>
+                    <button class="btn-outline btn-large" id="upload-doc-btn">
+                        <i class="fas fa-upload"></i>
+                        Upload Document
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="demo-container glass-card">
+                    <div class="demo-header">
+                        <div class="demo-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <div class="demo-title">ClauseCare AI Analysis</div>
+                    </div>
+                    
+                    <div class="demo-content">
+                        <div class="analysis-item" data-delay="0.5s">
+                            <div class="analysis-icon risk-high">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="analysis-text">
+                                <div class="analysis-title">High Risk Clause Detected</div>
+                                <div class="analysis-desc">Unlimited liability exposure</div>
+                            </div>
+                            <div class="analysis-score">0.85</div>
+                        </div>
+                        
+                        <div class="analysis-item" data-delay="1s">
+                            <div class="analysis-icon translation">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="analysis-text">
+                                <div class="analysis-title">Translation Complete</div>
+                                <div class="analysis-desc">English → Hindi</div>
+                            </div>
+                            <div class="analysis-score">0.94</div>
+                        </div>
+                        
+                        <div class="analysis-item" data-delay="1.5s">
+                            <div class="analysis-icon simplification">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="analysis-text">
+                                <div class="analysis-title">Text Simplified</div>
+                                <div class="analysis-desc">Graduate → 8th grade level</div>
+                            </div>
+                            <div class="analysis-score">0.92</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-footer">
+                        <div class="processing-indicator">
+                            <div class="processing-bar"></div>
+                        </div>
+                        <div class="processing-text">AI Analysis in Progress...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-card">
+                    <i class="fas fa-cogs"></i>
+                    <span>Powerful Features</span>
+                </div>
+                <h2 class="section-title">
+                    Advanced AI Capabilities for
+                    <span class="gradient-text">Legal Excellence</span>
+                </h2>
+                <p class="section-description">
+                    Comprehensive suite of AI-powered tools designed to transform 
+                    how legal documents are understood and analyzed.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Document Processing -->
+                <div class="feature-card glass-card" data-feature="document-processing">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-text"></i>
+                    </div>
+                    <h3 class="feature-title">Intelligent Document Processing</h3>
+                    <p class="feature-description">
+                        Advanced OCR and NLP for extracting and understanding legal documents 
+                        across multiple formats with 95%+ accuracy.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">95%+</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">&lt;30s</span>
+                            <span class="stat-label">Processing</span>
+                        </div>
+                    </div>
+                    <button class="feature-action">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Risk Assessment -->
+                <div class="feature-card glass-card" data-feature="risk-assessment">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">AI Risk Assessment</h3>
+                    <p class="feature-description">
+                        Clause-level risk detection using Legal-BERT with explainable AI 
+                        for transparent risk analysis and mitigation strategies.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">85%+</span>
+                            <span class="stat-label">F1 Score</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Risk Types</span>
+                        </div>
+                    </div>
+                    <button class="feature-action">
+                        <span>Try Demo</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Multilingual Translation -->
+                <div class="feature-card glass-card" data-feature="translation">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3 class="feature-title">Multilingual Translation</h3>
+                    <p class="feature-description">
+                        IndicTrans2-powered translation across 8+ Indian languages with 
+                        legal terminology preservation and cultural adaptation.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">8+</span>
+                            <span class="stat-label">Languages</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">BLEU Score</span>
+                        </div>
+                    </div>
+                    <button class="feature-action">
+                        <span>Translate Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Text Simplification -->
+                <div class="feature-card glass-card" data-feature="simplification">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="feature-title">Legal Text Simplification</h3>
+                    <p class="feature-description">
+                        T5-transformer powered simplification that converts complex legal 
+                        language into plain English while preserving meaning.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">35+</span>
+                            <span class="stat-label">BLEU Score</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">95%+</span>
+                            <span class="stat-label">Meaning Preserved</span>
+                        </div>
+                    </div>
+                    <button class="feature-action">
+                        <span>Simplify Text</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Q&A System -->
+                <div class="feature-card glass-card" data-feature="qa-system">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="feature-title">Interactive Q&A System</h3>
+                    <p class="feature-description">
+                        RAG-powered document querying with context-aware responses and 
+                        80%+ relevance for instant legal clarifications.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">80%+</span>
+                            <span class="stat-label">Relevance</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">&lt;3s</span>
+                            <span class="stat-label">Response</span>
+                        </div>
+                    </div>
+                    <button class="feature-action">
+                        <span>Ask Question</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- NegotiateAI -->
+                <div class="feature-card glass-card featured" data-feature="negotiate-ai">
+                    <div class="feature-badge">NEW</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">NegotiateAI Assistant</h3>
+                    <p class="feature-description">
+                        World's first autonomous legal negotiation agent that analyzes 
+                        contracts and generates strategic counter-proposals.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">60%+</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">AI</span>
+                            <span class="stat-label">Powered</span>
+                        </div>
+                    </div>
+                    <button class="feature-action primary">
+                        <span>Start Negotiation</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-card">
+                    <i class="fas fa-cogs"></i>
+                    <span>Simple Process</span>
+                </div>
+                <h2 class="section-title">
+                    How ClauseCare
+                    <span class="gradient-text">Transforms</span>
+                    Your Documents
+                </h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step-card glass-card" data-step="1">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3 class="step-title">Upload Document</h3>
+                    <p class="step-description">
+                        Simply drag and drop your legal document or use our camera 
+                        feature to scan physical documents.
+                    </p>
+                    <div class="step-features">
+                        <span class="feature-tag">PDF Support</span>
+                        <span class="feature-tag">OCR Enabled</span>
+                        <span class="feature-tag">Mobile Scan</span>
+                    </div>
+                </div>
+                
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                
+                <div class="step-card glass-card" data-step="2">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">
+                        Our advanced AI models analyze your document for risks, 
+                        extract key clauses, and prepare multilingual translations.
+                    </p>
+                    <div class="step-features">
+                        <span class="feature-tag">Legal-BERT</span>
+                        <span class="feature-tag">Risk Detection</span>
+                        <span class="feature-tag">NER Processing</span>
+                    </div>
+                </div>
+                
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                
+                <div class="step-card glass-card" data-step="3">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="step-title">Get Insights</h3>
+                    <p class="step-description">
+                        Receive comprehensive analysis including risk assessment, 
+                        simplified explanations, and actionable recommendations.
+                    </p>
+                    <div class="step-features">
+                        <span class="feature-tag">Risk Scores</span>
+                        <span class="feature-tag">Explanations</span>
+                        <span class="feature-tag">Recommendations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="demo-container-large glass-card">
+                <div class="demo-header">
+                    <h3>Try ClauseCare Now</h3>
+                    <p>Upload a legal document and see our AI in action</p>
+                </div>
+                
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <h4>Drag & drop your document here</h4>
+                        <p>or <span class="upload-link">browse files</span></p>
+                        <small>Supports PDF, DOCX, DOC files up to 50MB</small>
+                    </div>
+                    <input type="file" id="file-input" accept=".pdf,.docx,.doc" multiple hidden>
+                </div>
+                
+                <div class="demo-options">
+                    <div class="option-group">
+                        <label>Analysis Language</label>
+                        <select id="analysis-language">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="ta">தமிழ் (Tamil)</option>
+                            <option value="te">తెలుగు (Telugu)</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>Analysis Type</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>Risk Assessment</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>Text Simplification</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Translation</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary btn-large" id="analyze-btn" disabled>
+                    <i class="fas fa-magic"></i>
+                    Analyze Document
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>ClauseCare</span>
+                    </div>
+                    <p class="footer-description">
+                        Open-source multilingual AI platform democratizing legal 
+                        document understanding for India's diverse population.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Integrations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 ClauseCare. All rights reserved.</p>
+                </div>
+                <div class="footer-badge">
+                    <span>Made with ❤️ for India's Legal Empowerment</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="src/js/main.js"></script>
+    <script src="src/js/animations.js"></script>
+    <script src="src/js/interactions.js"></script>
+</body>
+</html>

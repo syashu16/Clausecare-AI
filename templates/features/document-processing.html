@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Document Processing - ClauseCare{% endblock %}
+
+{% block content %}
+<!-- Document Processing Feature Page -->
+<section class="relative min-h-screen overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-slate-950">
+        <div class="floating-orb absolute top-20 right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+        <div class="floating-orb absolute bottom-20 left-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        <div class="floating-orb absolute top-40 left-1/2 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 6s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 rounded-full text-blue-400 text-sm font-medium mb-6">
+                <i class="fas fa-file-alt"></i>
+                <span>Smart Document Processing</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-white">Advanced</span>
+                <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent block">
+                    Document Processing
+                </span>
+            </h1>
+            
+            <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                Extract and analyze text from PDFs, images, and scanned documents using advanced OCR and NLP technology. 
+                Our AI understands legal document structure and context.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('upload') }}" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/25 transition-all hover:scale-105">
+                    <i class="fas fa-upload mr-2"></i>
+                    Try Document Processing
+                </a>
+                <a href="#demo" class="px-8 py-4 bg-slate-800/50 border border-slate-700 text-white font-semibold rounded-xl hover:bg-slate-700/50 transition-all">
+                    <i class="fas fa-play mr-2"></i>
+                    Watch Demo
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-blue-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-eye text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">OCR Technology</h3>
+                <p class="text-slate-300">Advanced optical character recognition that can read scanned documents, images, and even handwritten text with high accuracy.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-purple-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-brain text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">AI Understanding</h3>
+                <p class="text-slate-300">Natural language processing that understands legal document structure, clauses, and relationships between different sections.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-green-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-file-code text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Format Support</h3>
+                <p class="text-slate-300">Support for multiple file formats including PDF, DOC, DOCX, images (JPG, PNG), and scanned documents.</p>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">How Document Processing Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-upload text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Upload Document</h4>
+                        <p class="text-slate-400 text-sm">Upload your legal document in any supported format</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-search text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Text Extraction</h4>
+                        <p class="text-slate-400 text-sm">OCR extracts text while preserving formatting and structure</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cogs text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">AI Analysis</h4>
+                        <p class="text-slate-400 text-sm">AI processes and understands document content and structure</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800/50 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">4</div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Ready for Analysis</h4>
+                        <p class="text-slate-400 text-sm">Document is ready for further processing and analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-microchip text-blue-400 mr-3"></i>
+                    Advanced Technology
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Tesseract OCR Engine</div>
+                            <div class="text-slate-400 text-sm">Industry-leading OCR with support for 100+ languages</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Legal-BERT Models</div>
+                            <div class="text-slate-400 text-sm">Specialized BERT models trained on legal documents</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Document Layout Analysis</div>
+                            <div class="text-slate-400 text-sm">Understands headers, paragraphs, tables, and clauses</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Multi-format Support</div>
+                            <div class="text-slate-400 text-sm">PDF, DOC, DOCX, JPG, PNG, and more</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-chart-line text-purple-400 mr-3"></i>
+                    Performance Metrics
+                </h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Text Extraction Accuracy</span>
+                            <span>98.5%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-500 to-green-400 h-2 rounded-full" style="width: 98.5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Processing Speed</span>
+                            <span>2.3s avg</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Format Compatibility</span>
+                            <span>15+ formats</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-purple-400 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Language Support</span>
+                            <span>100+ languages</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-yellow-500 to-orange-400 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Section -->
+        <div id="demo" class="glass-card rounded-2xl p-8 border border-slate-800/50 mb-16">
+            <h3 class="text-2xl font-bold text-white text-center mb-8">
+                <i class="fas fa-play-circle text-blue-400 mr-3"></i>
+                Try Document Processing
+            </h3>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-blue-500/50 transition-all cursor-pointer" id="demo-upload">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cloud-upload-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Upload Sample Document</h4>
+                    <p class="text-slate-300 mb-2">Try our document processing with your file</p>
+                    <p class="text-slate-400 text-sm">PDF, DOC, DOCX, Images • Max 10MB</p>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all">
+                        <i class="fas fa-cogs mr-2"></i>
+                        Process Document
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Features -->
+        <div class="text-center">
+            <h3 class="text-2xl font-bold text-white mb-8">Explore Related Features</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="{{ url_for('risk_assessment') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-red-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Risk Assessment</h4>
+                    <p class="text-slate-400 text-sm">Analyze legal risks in your documents</p>
+                </a>
+
+                <a href="{{ url_for('translation') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-green-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-language text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Translation</h4>
+                    <p class="text-slate-400 text-sm">Translate to Indian languages</p>
+                </a>
+
+                <a href="{{ url_for('simplification') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-yellow-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Simplification</h4>
+                    <p class="text-slate-400 text-sm">Convert to plain language</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

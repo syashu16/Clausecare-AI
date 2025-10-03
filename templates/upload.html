@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Upload Page -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-slate-950">
+        <div class="floating-orb absolute top-20 right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+        <div class="floating-orb absolute bottom-20 left-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        <div class="floating-orb absolute top-40 left-1/2 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 6s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-white">Upload Your</span>
+                <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent block">
+                    Legal Document
+                </span>
+            </h1>
+            <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+                Upload your legal document for AI-powered analysis, risk assessment, and translation services.
+            </p>
+        </div>
+
+        <!-- Upload Card -->
+        <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+            <!-- Upload Area -->
+            <div class="border-2 border-dashed border-slate-600 rounded-xl p-12 text-center hover:border-blue-500/50 transition-all cursor-pointer group" id="upload-area">
+                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-cloud-upload-alt text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Upload Legal Document</h3>
+                <p class="text-slate-300 mb-2">Drag & drop your file here or click to browse</p>
+                <p class="text-slate-400 text-sm">Supports PDF, DOC, DOCX • Maximum 10MB</p>
+            </div>
+            
+            <input type="file" id="file-input" accept=".pdf,.doc,.docx" style="display: none;">
+            
+            <!-- File Info (Hidden initially) -->
+            <div id="file-info" class="hidden mt-6 p-4 bg-slate-800/50 rounded-xl">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-file-text text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div id="file-name" class="text-white font-medium"></div>
+                        <div id="file-size" class="text-slate-400 text-sm"></div>
+                    </div>
+                    <button id="remove-file" class="text-red-400 hover:text-red-300 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Analysis Options -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex items-center space-x-3 p-4 bg-slate-800/30 rounded-lg border border-slate-700 hover:border-blue-500/50 transition-all cursor-pointer">
+                    <input type="checkbox" checked class="accent-blue-500">
+                    <div>
+                        <div class="text-white font-medium">Risk Assessment</div>
+                        <div class="text-slate-400 text-sm">Analyze potential legal risks</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center space-x-3 p-4 bg-slate-800/30 rounded-lg border border-slate-700 hover:border-purple-500/50 transition-all cursor-pointer">
+                    <input type="checkbox" checked class="accent-purple-500">
+                    <div>
+                        <div class="text-white font-medium">Text Simplification</div>
+                        <div class="text-slate-400 text-sm">Convert to plain language</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center space-x-3 p-4 bg-slate-800/30 rounded-lg border border-slate-700 hover:border-green-500/50 transition-all cursor-pointer">
+                    <input type="checkbox" class="accent-green-500">
+                    <div>
+                        <div class="text-white font-medium">Translation</div>
+                        <div class="text-slate-400 text-sm">Translate to Indian languages</div>
+                    </div>
+                </label>
+            </div>
+            
+            <!-- Language Selection (Hidden initially) -->
+            <div id="language-selection" class="hidden mt-4">
+                <label class="block text-white font-medium mb-2">Select Target Language:</label>
+                <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white">
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="gu">ગુજરાતી (Gujarati)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                </select>
+            </div>
+            
+            <!-- Action Button -->
+            <div class="text-center mt-8">
+                <button class="px-12 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed" id="analyze-btn" disabled>
+                    <i class="fas fa-brain mr-2"></i>
+                    <span>Select Document First</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section (Hidden initially) -->
+        <div id="results-section" class="hidden mt-8">
+            <!-- Results will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<script>
+// Enhanced upload page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('file-input');
+    const fileInfo = document.getElementById('file-info');
+    const fileName = document.getElementById('file-name');
+    const fileSize = document.getElementById('file-size');
+    const removeFileBtn = document.getElementById('remove-file');
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const languageSelection = document.getElementById('language-selection');
+    const translationCheckbox = document.querySelector('input[type="checkbox"]:nth-of-type(3)');
+    
+    let selectedFile = null;
+    
+    // Upload area click
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    // File input change
+    fileInput.addEventListener('change', handleFileSelect);
+    
+    // Drag and drop
+    uploadArea.addEventListener('dragover', handleDragOver);
+    uploadArea.addEventListener('dragleave', handleDragLeave);
+    uploadArea.addEventListener('drop', handleDrop);
+    
+    // Remove file
+    removeFileBtn.addEventListener('click', removeFile);
+    
+    // Translation checkbox
+    translationCheckbox.addEventListener('change', function() {
+        languageSelection.classList.toggle('hidden', !this.checked);
+    });
+    
+    // Analyze button
+    analyzeBtn.addEventListener('click', analyzeDocument);
+    
+    function handleFileSelect(e) {
+        const files = e.target.files || e.dataTransfer.files;
+        if (files.length > 0) {
+            processFile(files[0]);
+        }
+    }
+    
+    function handleDragOver(e) {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#3b82f6';
+        uploadArea.style.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+    }
+    
+    function handleDragLeave(e) {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#475569';
+        uploadArea.style.backgroundColor = 'transparent';
+    }
+    
+    function handleDrop(e) {
+        e.preventDefault();
+        handleDragLeave(e);
+        handleFileSelect(e);
+    }
+    
+    function processFile(file) {
+        // Validate file type
+        const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Please select a PDF or DOC file');
+            return;
+        }
+        
+        // Validate file size (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('File size should be less than 10MB');
+            return;
+        }
+        
+        selectedFile = file;
+        
+        // Update UI
+        fileName.textContent = file.name;
+        fileSize.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB`;
+        fileInfo.classList.remove('hidden');
+        
+        // Enable analyze button
+        analyzeBtn.disabled = false;
+        analyzeBtn.querySelector('span').textContent = 'Analyze Document';
+    }
+    
+    function removeFile() {
+        selectedFile = null;
+        fileInput.value = '';
+        fileInfo.classList.add('hidden');
+        analyzeBtn.disabled = true;
+        analyzeBtn.querySelector('span').textContent = 'Select Document First';
+        document.getElementById('results-section').classList.add('hidden');
+    }
+    
+    function analyzeDocument() {
+        if (!selectedFile) return;
+        
+        // Update button state
+        analyzeBtn.disabled = true;
+        analyzeBtn.innerHTML = `
+            <div class="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full"></div>
+            <span>Analyzing...</span>
+        `;
+        
+        // Simulate analysis
+        setTimeout(() => {
+            showResults();
+        }, 3000);
+    }
+    
+    function showResults() {
+        const resultsSection = document.getElementById('results-section');
+        resultsSection.innerHTML = `
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h2 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-chart-line text-blue-400 mr-3"></i>
+                    Analysis Results
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-shield-check text-green-400 text-2xl"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-green-400">8.2/10</div>
+                        <div class="text-slate-300">Risk Score</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-exclamation-triangle text-orange-400 text-2xl"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-orange-400">2</div>
+                        <div class="text-slate-300">Issues Found</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-clock text-blue-400 text-2xl"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-blue-400">2.3s</div>
+                        <div class="text-slate-300">Processing Time</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-lg">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                            <div>
+                                <div class="text-green-400 font-medium">Low Risk Assessment</div>
+                                <div class="text-slate-300 text-sm">The document shows minimal legal risks with standard clauses and appropriate protections.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-orange-500/10 border border-orange-500/20 rounded-lg">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-exclamation-triangle text-orange-400 mt-1"></i>
+                            <div>
+                                <div class="text-orange-400 font-medium">Minor Issues Detected</div>
+                                <div class="text-slate-300 text-sm">• Ambiguous termination clause in section 4.2<br>• Missing liability limitation clause</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download mr-2"></i>
+                        Download Full Report
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-language mr-2"></i>
+                        View Translation
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        Simplified Version
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        resultsSection.classList.remove('hidden');
+        
+        // Reset analyze button
+        analyzeBtn.disabled = false;
+        analyzeBtn.innerHTML = `
+            <i class="fas fa-brain mr-2"></i>
+            <span>Analyze Another Document</span>
+        `;
+        
+        // Scroll to results
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+
+{% block title %}Q&A Assistant - ClauseCare{% endblock %}
+
+{% block content %}
+<!-- Q&A Assistant Feature Page -->
+<section class="relative min-h-screen overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-slate-950">
+        <div class="floating-orb absolute top-20 right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+        <div class="floating-orb absolute bottom-20 left-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+        <div class="floating-orb absolute top-40 left-1/2 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 6s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 rounded-full text-blue-400 text-sm font-medium mb-6">
+                <i class="fas fa-question-circle"></i>
+                <span>Q&A Assistant</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="text-white">Ask Anything About</span>
+                <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent block">
+                    Your Legal Documents
+                </span>
+            </h1>
+            
+            <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                Get instant, accurate answers to your questions about legal documents. 
+                Our AI assistant understands context and provides clear explanations in plain language.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('upload') }}" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/25 transition-all hover:scale-105">
+                    <i class="fas fa-question-circle mr-2"></i>
+                    Start Asking Questions
+                </a>
+                <a href="#demo" class="px-8 py-4 bg-slate-800/50 border border-slate-700 text-white font-semibold rounded-xl hover:bg-slate-700/50 transition-all">
+                    <i class="fas fa-comments mr-2"></i>
+                    See Sample Q&As
+                </a>
+            </div>
+        </div>
+
+        <!-- Q&A Capabilities -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-blue-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-brain text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Intelligent Understanding</h3>
+                <p class="text-slate-300">Comprehends complex legal context, relationships between clauses, and document structure for accurate answers.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-purple-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Instant Responses</h3>
+                <p class="text-slate-300">Get immediate answers to your questions without waiting. Our AI processes your queries in real-time for instant clarity.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50 hover:border-cyan-500/50 transition-all group">
+                <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-user-graduate text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Educational Explanations</h3>
+                <p class="text-slate-300">Learn as you ask. Every answer includes context and explanations to build your legal knowledge.</p>
+            </div>
+        </div>
+
+        <!-- Question Types -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">What You Can Ask</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-key text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Key Terms</h4>
+                    <p class="text-slate-400 text-sm">"What does 'indemnification' mean in this contract?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gavel text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Obligations</h4>
+                    <p class="text-slate-400 text-sm">"What are my responsibilities under this agreement?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-exclamation-triangle text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Risks & Penalties</h4>
+                    <p class="text-slate-400 text-sm">"What happens if I breach this contract?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Dates & Deadlines</h4>
+                    <p class="text-slate-400 text-sm">"When does this agreement expire?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dollar-sign text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Financial Terms</h4>
+                    <p class="text-slate-400 text-sm">"What are the payment terms and late fees?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-door-open text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Termination</h4>
+                    <p class="text-slate-400 text-sm">"How can I cancel this contract?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Rights & Protections</h4>
+                    <p class="text-slate-400 text-sm">"What rights do I have as a party to this agreement?"</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border border-slate-800/50 text-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-balance-scale text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Legal Implications</h4>
+                    <p class="text-slate-400 text-sm">"What are the legal consequences of this clause?"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Q&A Conversations -->
+        <div id="demo" class="mb-16">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Sample Q&A Conversations</h2>
+            
+            <div class="space-y-8">
+                <!-- Q&A Example 1 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-handshake text-blue-400 mr-3"></i>
+                        Employment Contract Q&A
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300">"Can I work for competitors while employed here?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Answer 1 -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300 mb-3">
+                                        <strong>No, you cannot work for competitors during your employment.</strong> Your contract includes a non-compete clause (Section 7.2) that prohibits working for direct competitors while employed.
+                                    </p>
+                                    <p class="text-slate-400 text-sm">
+                                        <strong>Key Details:</strong> The restriction applies to companies in the same industry within a 50-mile radius. This protects the company's trade secrets and client relationships.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300">"How much notice do I need to give before quitting?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Answer 2 -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300 mb-3">
+                                        <strong>You must give 2 weeks (14 days) written notice</strong> before leaving your position, as stated in Section 9.1 of your employment contract.
+                                    </p>
+                                    <p class="text-slate-400 text-sm">
+                                        <strong>Additional Info:</strong> For senior positions (management level), the notice period extends to 30 days. Failure to provide proper notice may result in forfeiture of unused vacation pay.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Example 2 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-home text-green-400 mr-3"></i>
+                        Lease Agreement Q&A
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Question -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300">"Am I responsible for maintenance and repairs?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Answer -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300 mb-3">
+                                        <strong>You're responsible for minor maintenance only.</strong> According to Section 6.3, the tenant handles:
+                                    </p>
+                                    <ul class="text-slate-300 mb-3 space-y-1">
+                                        <li>• Light bulb replacement</li>
+                                        <li>• Drain unclogging</li>
+                                        <li>• Filter changes</li>
+                                        <li>• Damage caused by tenant or guests</li>
+                                    </ul>
+                                    <p class="text-slate-400 text-sm">
+                                        <strong>Landlord's Responsibility:</strong> Major repairs (plumbing, electrical, HVAC, structural issues) are covered by the landlord as stated in Section 6.1.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Example 3 -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-shopping-cart text-orange-400 mr-3"></i>
+                        Service Agreement Q&A
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Question -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300">"What happens if the service provider fails to deliver on time?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Answer -->
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                                    <p class="text-slate-300 mb-3">
+                                        <strong>You're entitled to compensation for delays.</strong> Section 4.2 outlines the following remedies:
+                                    </p>
+                                    <ul class="text-slate-300 mb-3 space-y-1">
+                                        <li>• 5% price reduction for each week of delay</li>
+                                        <li>• Free expedited delivery for future orders</li>
+                                        <li>• Right to cancel after 30 days delay with full refund</li>
+                                    </ul>
+                                    <p class="text-slate-400 text-sm">
+                                        <strong>Exception:</strong> Delays due to force majeure events (natural disasters, government actions) are excluded from penalty clauses per Section 8.1.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Features -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-magic text-blue-400 mr-3"></i>
+                    AI Capabilities
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Contextual Understanding</div>
+                            <div class="text-slate-400 text-sm">Understands the relationship between different clauses and sections</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Cross-Reference Analysis</div>
+                            <div class="text-slate-400 text-sm">Identifies related clauses and dependencies automatically</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Plain Language Explanations</div>
+                            <div class="text-slate-400 text-sm">Translates legal jargon into understandable terms</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check text-green-400 mt-1"></i>
+                        <div>
+                            <div class="text-white font-medium">Source Citation</div>
+                            <div class="text-slate-400 text-sm">Always references specific sections and clauses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 border border-slate-800/50">
+                <h3 class="text-2xl font-bold text-white mb-6">
+                    <i class="fas fa-chart-line text-purple-400 mr-3"></i>
+                    Performance Metrics
+                </h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Answer Accuracy</span>
+                            <span>97.8%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-400 h-2 rounded-full" style="width: 97.8%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Response Time</span>
+                            <span>&lt; 2 seconds</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-400 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>User Satisfaction</span>
+                            <span>96.2%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-500 to-green-400 h-2 rounded-full" style="width: 96.2%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-white mb-2">
+                            <span>Comprehension Improvement</span>
+                            <span>89%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-400 h-2 rounded-full" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Q&A Demo -->
+        <div class="glass-card rounded-2xl p-8 border border-slate-800/50 mb-16">
+            <h3 class="text-2xl font-bold text-white text-center mb-8">
+                <i class="fas fa-comments text-blue-400 mr-3"></i>
+                Try the Q&A Assistant
+            </h3>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-blue-500/50 transition-all cursor-pointer" id="demo-upload">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-question-circle text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Upload Your Document</h4>
+                    <p class="text-slate-300 mb-2">Start asking questions immediately after upload</p>
+                    <p class="text-slate-400 text-sm">PDF, DOC, DOCX • Contracts, Agreements, Legal Documents</p>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all">
+                        <i class="fas fa-upload mr-2"></i>
+                        Upload & Start Q&A
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Features -->
+        <div class="text-center">
+            <h3 class="text-2xl font-bold text-white mb-8">Explore More Features</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="{{ url_for('simplification') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-yellow-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Text Simplification</h4>
+                    <p class="text-slate-400 text-sm">Simplify complex terms before asking questions</p>
+                </a>
+
+                <a href="{{ url_for('document_processing') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-blue-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-file-alt text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">Document Processing</h4>
+                    <p class="text-slate-400 text-sm">Extract and structure information first</p>
+                </a>
+
+                <a href="{{ url_for('negotiate_ai') }}" class="glass-card rounded-xl p-6 border border-slate-800/50 hover:border-green-500/50 transition-all group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-handshake text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold mb-2">NegotiateAI</h4>
+                    <p class="text-slate-400 text-sm">Get negotiation strategies based on Q&A insights</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
