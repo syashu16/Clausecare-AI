@@ -244,11 +244,20 @@ models/cache/
 *.pkl
 *.pickle
 
+# Large dataset files
+datsets/full_contract_pdf/
+datsets/full_contract_txt/
+datsets/label_group_xlsx/
+datsets/**/*.pdf
+datsets/**/*.txt
+
 # Data files
 data/raw/
 data/processed/large_files/
 *.csv
 *.json
+!ClauseCare_EDA/datasets/*.csv
+!ClauseCare_EDA/datasets/*.json
 *.parquet
 *.feather
 *.hdf5
